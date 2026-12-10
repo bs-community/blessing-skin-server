@@ -3,55 +3,47 @@
   "description": "A web application brings your custom skins back in offline Minecraft servers.",
   "license": "MIT",
   "require": {
-    "php": "^8.1",
+    "php": "~8.6.0",
     "ext-ctype": "*",
+    "ext-curl": "*",
+    "ext-dom": "*",
+    "ext-fileinfo": "*",
     "ext-gd": "*",
-    "ext-imagick": "*",
+    "ext-intl": "*",
     "ext-json": "*",
     "ext-mbstring": "*",
     "ext-openssl": "*",
     "ext-pdo": "*",
+    "ext-session": "*",
+    "ext-sodium": "*",
     "ext-tokenizer": "*",
     "ext-xml": "*",
-    "ext-zip": "*",
-    "blessing/filter": "^1.0",
-    "blessing/rejection": "^1.0",
-    "blessing/texture-renderer": "^0.2",
-    "composer/ca-bundle": "^1.2",
-    "composer/semver": "^3.2",
-    "doctrine/dbal": "^3.0",
-    "doctrine/inflector": "^2.0",
-    "spatie/laravel-ignition": "^2.0",
-    "gregwar/captcha": "1.*",
-    "guzzlehttp/guzzle": "^7.0",
-    "intervention/image": "^2.7",
-    "laravel/framework": "^10.0",
-    "laravel/passport": "^11.0",
-    "lorisleiva/laravel-search-string": "^1.0",
-    "nesbot/carbon": "^2.0",
-    "nunomaduro/collision": "^7.0",
-    "rcrowe/twigbridge": "^0.14",
-    "spatie/laravel-translation-loader": "^2.7",
-    "symfony/process": "^6.0",
-    "symfony/yaml": "^5.0",
-    "twig/twig": "^3.0",
-    "vectorface/whip": "^0.4.0"
+    "composer/ca-bundle": "^1.5",
+    "composer/semver": "^3.4",
+    "gregwar/captcha": "^2.1.1",
+    "guzzlehttp/psr7": "^3.6",
+    "laravel/framework": "^13.44.1",
+    "laravel/passport": "^13.12",
+    "league/commonmark": "^2.10.8",
+    "nesbot/carbon": "^3.8",
+    "rcrowe/twigbridge": "^0.14.8",
+    "spatie/laravel-translation-loader": "^2.8.3",
+    "symfony/process": "^8.1",
+    "symfony/yaml": "^8.1",
+    "twig/twig": "^3.31.1"
   },
   "require-dev": {
-    "barryvdh/laravel-debugbar": "^3.5",
-    "barryvdh/laravel-ide-helper": "^2.10",
-    "fakerphp/faker": "^1.13",
-    "friendsofphp/php-cs-fixer": "^3.13",
-    "laravel/browser-kit-testing": "^7.0",
-    "laravel/tinker": "^2.4",
-    "mockery/mockery": "^1.4",
-    "phpunit/phpunit": "^10.0",
-    "symfony/css-selector": "^6.2",
-    "symfony/dom-crawler": "^6.2"
+    "fakerphp/faker": "^1.24",
+    "laravel/browser-kit-testing": "^7.3",
+    "mockery/mockery": "^1.6",
+    "phpunit/phpunit": "^13.4",
+    "symfony/css-selector": "^8.1",
+    "symfony/dom-crawler": "^8.1"
   },
   "autoload": {
     "psr-4": {
       "App\\": "app/",
+      "Blessing\\": "app/Compatibility/Blessing/",
       "Database\\Factories\\": "database/factories/"
     },
     "files": [
@@ -59,9 +51,7 @@
     ]
   },
   "autoload-dev": {
-    "psr-4": {
-      "Tests\\": "tests/"
-    }
+    "classmap": ["tests/"]
   },
   "scripts": {
     "test": "phpunit",
@@ -71,21 +61,10 @@
     ]
   },
   "config": {
+    "allow-plugins": {"php-http/discovery": false},
     "optimize-autoloader": true,
+    "platform-check": true,
     "preferred-install": "dist",
     "sort-packages": true
-  },
-  "extra": {
-    "laravel": {
-      "dont-discover": [
-        "laravel/socialite"
-      ]
-    }
-  },
-  "repositories": {
-    "packagist": {
-      "type": "composer",
-      "url": "https://packagist.org/"
-    }
   }
 }

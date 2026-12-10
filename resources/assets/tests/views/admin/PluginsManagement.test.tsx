@@ -37,7 +37,7 @@ test('plugin info box', async () => {
   ])
 
   const { queryByTitle, queryByText } = render(<PluginsManagement />)
-  await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+  await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
   expect(queryByTitle(t('admin.configurePlugin'))).not.toBeNull()
   expect(queryByTitle(t('admin.pluginReadme'))).not.toBeNull()
@@ -68,11 +68,11 @@ describe('enable plugin', () => {
     fetch.post.mockResolvedValue({ code: 0, message: 'success' })
 
     const { getByTitle, getByRole, queryByText } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByTitle(t('admin.enablePlugin')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
         action: 'enable',
         name: 'a',
       }),
@@ -90,16 +90,16 @@ describe('enable plugin', () => {
     })
 
     const { getByTitle, getByText, queryByText } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByTitle(t('admin.enablePlugin')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
         action: 'enable',
         name: 'a',
       }),
     )
-    expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
       action: 'enable',
       name: 'a',
     })
@@ -125,11 +125,11 @@ describe('disable plugin', () => {
     fetch.post.mockResolvedValue({ code: 0, message: 'success' })
 
     const { getByTitle, getByRole, queryByText } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByTitle(t('admin.disablePlugin')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
         action: 'disable',
         name: 'a',
       }),
@@ -143,16 +143,16 @@ describe('disable plugin', () => {
     fetch.post.mockResolvedValue({ code: 1, message: 'failed' })
 
     const { getByTitle, getByRole, queryByText } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByTitle(t('admin.disablePlugin')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
         action: 'disable',
         name: 'a',
       }),
     )
-    expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
       action: 'disable',
       name: 'a',
     })
@@ -175,11 +175,11 @@ describe('delete plugin', () => {
 
   it('rejected by user', async () => {
     const { getByTitle, getByText } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByTitle(t('admin.deletePlugin')))
     fireEvent.click(getByText(t('general.cancel')))
-    await waitFor(() => expect(fetch.post).not.toBeCalled())
+    await waitFor(() => expect(fetch.post).not.toHaveBeenCalled())
   })
 
   it('succeeded', async () => {
@@ -188,12 +188,12 @@ describe('delete plugin', () => {
     const { getByTitle, getByText, getByRole, queryByText } = render(
       <PluginsManagement />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByTitle(t('admin.deletePlugin')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
         action: 'delete',
         name: 'a',
       }),
@@ -209,17 +209,17 @@ describe('delete plugin', () => {
     const { getByTitle, getByText, getByRole, queryByText } = render(
       <PluginsManagement />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByTitle(t('admin.deletePlugin')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
         action: 'delete',
         name: 'a',
       }),
     )
-    expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
       action: 'delete',
       name: 'a',
     })
@@ -234,10 +234,10 @@ describe('upload plugin archive', () => {
     fetch.get.mockResolvedValue([])
 
     const { getAllByText } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getAllByText(t('general.submit'))[0]!)
-    expect(fetch.post).not.toBeCalled()
+    expect(fetch.post).not.toHaveBeenCalled()
   })
 
   it('succeeded', async () => {
@@ -247,7 +247,7 @@ describe('upload plugin archive', () => {
     const { getByTitle, getAllByText, getByRole, queryByText } = render(
       <PluginsManagement />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     const file = new File([], 'plugin.zip')
     fireEvent.change(getByTitle(t('skinlib.upload.select-file')), {
@@ -255,8 +255,8 @@ describe('upload plugin archive', () => {
     })
     fireEvent.click(getAllByText(t('general.submit'))[0]!)
     await waitFor(() => {
-      expect(fetch.get).toBeCalledTimes(2)
-      expect(fetch.post).toBeCalledWith(
+      expect(fetch.get).toHaveBeenCalledTimes(2)
+      expect(fetch.post).toHaveBeenCalledWith(
         '/admin/plugins/upload',
         expect.any(FormData),
       )
@@ -275,7 +275,7 @@ describe('upload plugin archive', () => {
     const { getByTitle, getAllByText, getByRole, queryByText } = render(
       <PluginsManagement />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     const file = new File([], 'plugin.zip')
     fireEvent.change(getByTitle(t('skinlib.upload.select-file')), {
@@ -283,8 +283,8 @@ describe('upload plugin archive', () => {
     })
     fireEvent.click(getAllByText(t('general.submit'))[0]!)
     await waitFor(() => {
-      expect(fetch.get).toBeCalledTimes(1)
-      expect(fetch.post).toBeCalledWith(
+      expect(fetch.get).toHaveBeenCalledTimes(1)
+      expect(fetch.post).toHaveBeenCalledWith(
         '/admin/plugins/upload',
         expect.any(FormData),
       )
@@ -307,15 +307,15 @@ describe('submit remote URL', () => {
       queryByText,
       queryByDisplayValue,
     } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.input(getByLabelText('URL'), {
       target: { value: 'https://example.com/a.zip' },
     })
     fireEvent.click(getAllByText(t('general.submit'))[1]!)
     await waitFor(() => {
-      expect(fetch.get).toBeCalledTimes(2)
-      expect(fetch.post).toBeCalledWith('/admin/plugins/wget', {
+      expect(fetch.get).toHaveBeenCalledTimes(2)
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/wget', {
         url: 'https://example.com/a.zip',
       })
     })
@@ -337,15 +337,15 @@ describe('submit remote URL', () => {
       queryByText,
       queryByDisplayValue,
     } = render(<PluginsManagement />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.input(getByLabelText('URL'), {
       target: { value: 'https://example.com/a.zip' },
     })
     fireEvent.click(getAllByText(t('general.submit'))[1]!)
     await waitFor(() => {
-      expect(fetch.get).toBeCalledTimes(1)
-      expect(fetch.post).toBeCalledWith('/admin/plugins/wget', {
+      expect(fetch.get).toHaveBeenCalledTimes(1)
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/wget', {
         url: 'https://example.com/a.zip',
       })
     })
