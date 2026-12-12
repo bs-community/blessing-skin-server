@@ -128,13 +128,13 @@ describe('proceed report', () => {
 
       fireEvent.click(getByText(t('report.ban')))
       await waitFor(() =>
-        expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
-          action: 'ban',
-        }),
+        expect(queryByText(t('report.status.1'))).toBeInTheDocument(),
       )
+      expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
+        action: 'ban',
+      })
       expect(queryByText('ok')).toBeInTheDocument()
       expect(getByRole('status')).toBeInTheDocument()
-      expect(queryByText(t('report.status.1'))).toBeInTheDocument()
     })
 
     it('failed', async () => {
@@ -147,11 +147,11 @@ describe('proceed report', () => {
 
       fireEvent.click(getByText(t('report.ban')))
       await waitFor(() =>
-        expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
-          action: 'ban',
-        }),
+        expect(queryByText('failed')).toBeInTheDocument(),
       )
-      expect(queryByText('failed')).toBeInTheDocument()
+      expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
+        action: 'ban',
+      })
       expect(getByRole('alert')).toBeInTheDocument()
       expect(queryByText(t('report.status.0'))).toBeInTheDocument()
     })
@@ -182,13 +182,13 @@ describe('proceed report', () => {
       fireEvent.click(getByText(t('skinlib.show.delete-texture')))
       fireEvent.click(getByText(t('general.confirm')))
       await waitFor(() =>
-        expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
-          action: 'delete',
-        }),
+        expect(queryByText(t('report.status.1'))).toBeInTheDocument(),
       )
+      expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
+        action: 'delete',
+      })
       expect(queryByText('ok')).toBeInTheDocument()
       expect(getByRole('status')).toBeInTheDocument()
-      expect(queryByText(t('report.status.1'))).toBeInTheDocument()
     })
   })
 
@@ -204,12 +204,12 @@ describe('proceed report', () => {
 
     fireEvent.click(getByText(t('report.reject')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
-        action: 'reject',
-      }),
+      expect(queryByText(t('report.status.2'))).toBeInTheDocument(),
     )
+    expect(fetch.put).toHaveBeenCalledWith(`/admin/reports/${fixture.id}`, {
+      action: 'reject',
+    })
     expect(queryByText('ok')).toBeInTheDocument()
     expect(getByRole('status')).toBeInTheDocument()
-    expect(queryByText(t('report.status.2'))).toBeInTheDocument()
   })
 })

@@ -83,9 +83,6 @@ class SideMenuComposer
                 return null;
             }
             if (Arr::get($item, 'id') === 'plugin-configs') {
-                if (!$canConfigure) {
-                    return null;
-                }
                 $pluginConfigs = resolve(PluginManager::class)
                     ->getEnabledPlugins()
                     ->filter(fn (Plugin $plugin) => $plugin->hasConfig())

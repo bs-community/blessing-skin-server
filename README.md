@@ -37,7 +37,7 @@ Install with `php artisan bs:install` and upgrade with `php artisan bs:upgrade` 
 
 ## Plugin System
 
-Plugins are disabled by default. Deploy reviewed code and a digest-pinned approval manifest outside the public and writable runtime directories; do not install remote code through the Web interface.
+The original upstream plugin system is restored. Administrators can install plugins from the configured plugins market, upload plugin packages or install from a URL in the **Manage Plugins** panel, then enable, disable, configure or remove them. Enabling a plugin copies its bundled static assets to `public/plugins/` automatically. The market registry and plugins directory are configurable via `PLUGINS_REGISTRY`, `PLUGINS_DIR` and `PLUGINS_URL`.
 
 ## Build From Source
 
@@ -55,7 +55,7 @@ If you are willing to contribute your translation, welcome to join [our Crowdin 
 - [Plugin policy](docs/plugin-policy.md)
 - [Texture policy](docs/texture-policy.md)
 
-When reporting a problem, include the version, deployment topology and a minimal redacted error excerpt. Do not upload full logs, configuration, databases, tokens or keys. The upstream Web installer, live updates and old plugin instructions do not apply to this release.
+When reporting a problem, include the version, deployment topology and a minimal redacted error excerpt. Do not upload full logs, configuration, databases, tokens or keys. The upstream Web installer and live core updates do not apply to this release; the upstream plugin documentation does.
 
 ## Copyright & License
 

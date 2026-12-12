@@ -79,11 +79,11 @@ describe('sign', () => {
 
     const button = getByRole('button')
     fireEvent.click(button)
-    await waitFor(() => expect(fetch.post).toHaveBeenCalledWith(urls.user.sign()))
+    await waitFor(() => expect(queryByText(/905/)).toBeInTheDocument())
+    expect(fetch.post).toHaveBeenCalledWith(urls.user.sign())
     expect(getByText('ok')).toBeInTheDocument()
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(button).toBeDisabled()
-    expect(queryByText(/905/)).toBeInTheDocument()
   })
 
   it('shows the server denial instead of a negative wait when sign data is stale', async () => {

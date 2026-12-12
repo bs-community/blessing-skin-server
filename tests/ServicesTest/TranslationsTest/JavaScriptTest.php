@@ -5,9 +5,6 @@ namespace Tests;
 use App\Services\Plugin;
 use App\Services\PluginManager;
 use App\Services\Translations\JavaScript;
-use Illuminate\Cache\Repository;
-use Illuminate\Filesystem\Filesystem;
-use Illuminate\Support\Str;
 
 class JavaScriptTest extends TestCase
 {
@@ -17,108 +14,61 @@ class JavaScriptTest extends TestCase
         app()->forgetInstance(JavaScript::class);
     }
 
-    public function testGenerateFreshFile()
+    public function testGenerateReturnsTranslations()
     {
         $this->mock(PluginManager::class, function ($mock) {
             $mock->shouldReceive('getEnabledPlugins')
                 ->with()
                 ->once()
-                ->andReturn(collect([new Plugin('/reina', ['namespace' => 'れいな'])]));
-        });
-        $this->mock(Filesystem::class, function ($mock) {
-            $mock->shouldReceive('exists')
-                ->with('/reina/lang/en/front-end.yml')
-                ->once()
-                ->andReturn(true);
-            $mock->shouldReceive('lastModified')
-                ->with(resource_path('lang/en/front-end.yml'))
-                ->once()
-                ->andReturn(1);
-            $mock->shouldReceive('lastModified')
-                ->with('/reina/lang/en/front-end.yml')
-                ->once()
-                ->andReturn(2);
-            $mock->shouldReceive('put')
-                ->withArgs(function ($path, $content) {
-                    $this->assertEquals(public_path('lang/en.js'), $path);
-                    $this->assertTrue(Str::startsWith($content, 'blessing.i18n'));
-                    $this->assertStringContainsString('"れいな::front-end"', $content);
-
-                    return true;
-                })
-                ->once()
-                ->andReturn(1);
-        });
-        $this->mock(Repository::class, function ($mock) {
-            $mock->shouldReceive('get')
-                ->with('front-end-trans-en', 0)
-                ->once()
-                ->andReturn(0);
-            $mock->shouldReceive('put')
-                ->with('front-end-trans-en', 2)
-                ->once();
+                ->andReturn(collect());
         });
 
-        $this->assertEquals(
-            url('lang/en.js?t=2'),
-            resolve(JavaScript::class)->generate('en')
-        );
+        $translations = resolve(JavaScript::class)->generate('en');
+
+        $this->assertIsArray($translations);
+        $this->assertArrayHasKey('auth', $translations);
+        $this->assertArrayHasKey('login', $translations['auth']);
     }
 
-    public function testGenerateCached()
+    public function testGenerateNeverWritesAPublicScript()
     {
         $this->mock(PluginManager::class, function ($mock) {
             $mock->shouldReceive('getEnabledPlugins')
                 ->with()
                 ->once()
-                ->andReturn(collect([new Plugin('/reina', ['namespace' => 'れいな'])]));
-        });
-        $this->mock(Filesystem::class, function ($mock) {
-            $mock->shouldReceive('exists')
-                ->with('/reina/lang/en/front-end.yml')
-                ->once()
-                ->andReturn(true);
-            $mock->shouldReceive('lastModified')
-                ->with(resource_path('lang/en/front-end.yml'))
-                ->once()
-                ->andReturn(1);
-            $mock->shouldReceive('lastModified')
-                ->with('/reina/lang/en/front-end.yml')
-                ->once()
-                ->andReturn(2);
-            $mock->shouldReceive('exists')
-                ->with(public_path('lang/en.js'))
-                ->once()
-                ->andReturn(true);
-        });
-        $this->mock(Repository::class, function ($mock) {
-            $mock->shouldReceive('get')
-                ->with('front-end-trans-en', 0)
-                ->once()
-                ->andReturn(2);
+                ->andReturn(collect());
         });
 
-        $this->assertEquals(
-            url('lang/en.js?t=2'),
-            resolve(JavaScript::class)->generate('en')
-        );
+        resolve(JavaScript::class)->generate('en');
+
+        $this->assertFileDoesNotExist(public_path('lang/en.js'));
     }
 
-    public function testResetTime()
+    public function testGenerateIncludesEnabledPluginTranslations()
     {
-        $this->spy(Repository::class, function ($spy) {
-            $spy->shouldReceive('put')
-                ->with('front-end-trans-en', 0)
-                ->once();
+        $directory = sys_get_temp_dir().'/bs-plugin-lang-'.uniqid();
+        mkdir($directory.'/en', 0777, true);
+        file_put_contents($directory.'/en/front-end.yml', "hello: Hello\n");
+        $this->app['translator']->addNamespace('fakeplugin', $directory);
+
+        $this->mock(PluginManager::class, function ($mock) {
+            $mock->shouldReceive('getEnabledPlugins')
+                ->with()
+                ->once()
+                ->andReturn(collect([
+                    new Plugin('/reina', ['name' => 'fakeplugin', 'namespace' => 'fakeplugin']),
+                ]));
         });
 
-        resolve(JavaScript::class)->resetTime('en');
+        $translations = resolve(JavaScript::class)->generate('en');
+
+        $this->assertSame(['hello' => 'Hello'], $translations['fakeplugin']);
     }
 
     public function testFallbackLocale()
     {
         $this->get('/', ['Accept-Language' => 'xyz'])
             ->assertSuccessful()
-            ->assertSee('lang/en.js');
+            ->assertSee('id="blessing-i18n"', false);
     }
 }

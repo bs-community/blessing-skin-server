@@ -194,13 +194,13 @@ describe('create player', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.post).toHaveBeenCalledWith(urls.user.player.add(), {
-        name: fixture.name,
-      }),
+      expect(queryByText(fixture.pid.toString())).toBeInTheDocument(),
     )
+    expect(fetch.post).toHaveBeenCalledWith(urls.user.player.add(), {
+      name: fixture.name,
+    })
     expect(queryByText('success')).toBeInTheDocument()
     expect(getByRole('status')).toHaveClass('alert-success')
-    expect(queryByText(fixture.pid.toString())).toBeInTheDocument()
     expect(queryByText(fixture.name)).toBeInTheDocument()
   })
 

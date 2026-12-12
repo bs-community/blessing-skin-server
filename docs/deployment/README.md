@@ -8,7 +8,7 @@
 - 只有 `public/` 是 Web 根；不对代码、`.env`、Passport PEM、SQLite 文件、日志、插件目录或 `storage/` 建立公开别名。Web 账户不可写代码、依赖、引导清单或静态资源；运行时状态和模板缓存由指定 PHP 身份写入 Web 根之外的私有目录。将 `LARAVEL_STORAGE_PATH` 的绝对路径直接注入 **FPM、CLI 与 Worker 的进程环境**（Laravel 在加载 `.env` 前就绑定存储路径），`TEXTURES_DIR` 指向私有持久存储（`FS_DRIVER=local`）。不要带入旧 `options.php` 或运行时代码缓存。对于 ZIP，保留 `bootstrap/cache` 内附的构建时清单，只读即可；不要从上一版本复制。引导或缓存重建如有必要，由部署账户在离线阶段执行，不由 Web 账户执行。
 - `APP_ENV=production`、`APP_DEBUG=false`、`APP_URL=https://实际站点`（单一规范 HTTPS 源，不能附路径）。终止 TLS 在应用前的代理时，隔离应用内网端口，边缘拒绝非规范 Host，传递已验证的 Host，并**覆盖**而非追加 `X-Forwarded-Proto`，清除客户端转发头，在 `APP_TRUSTED_PROXIES` 仅填写实际代理的 IP 或 CIDR。直接 TLS 留空。生产 cookie 以 HTTPS 发放。
 - 准备独立数据库。MySQL/MariaDB 使用 InnoDB、直连数据库（不得通过事务池或读写拆分连接升级）；生产数据库优先采用受当前 DB 供应商安全维护的版本。SQLite 仅单机本地文件，预先创建持久数据库文件，目录允许同一应用身份创建 SQLite journal 和 `.lifecycle.lock`；不支持网络文件系统、多节点共享 SQLite、临时盘或 `:memory:` 部署。PostgreSQL 代码路径未完成本地端到端验证；SQL Server 不在本次支持范围。
-- 插件默认关闭。需启用时使用受部署身份保护且不在 `public/` 或可写状态树内的绝对 `PLUGINS_DIR` 与 `PLUGINS_APPROVALS_FILE`，以及审批清单原字节的 `PLUGINS_APPROVALS_SHA256`；应用进程不可写。可选 `PLUGINS_CATALOG_FILE` 只指向预先审阅的本地文件。不能将已下载的第三方 PHP 插件当作隔离代码运行。参阅 [离线插件审批和旧设置迁移](../plugin-policy.md)。
+- 本版本已恢复上游原版插件系统（`PLUGINS_DIR` 指向插件目录，`PLUGINS_REGISTRY` 指向插件市场源）。插件拥有与应用相同的 PHP 进程权限、无沙箱：只从受信市场安装、启用前逐个审阅插件代码和自带依赖；不把已下载的第三方 PHP 插件当作隔离代码运行。面向内部部署时也可不经 Web 安装、离线向插件目录放置包。详见[插件系统说明](../plugin-policy.md)。
 
 ## 邮件与队列（生产必配）
 
